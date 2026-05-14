@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>{% block title %}Job Board{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f3f4f6;
+      color: #111;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      background: #1e40af;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    nav a.brand {
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+    nav ul a {
+      color: #bfdbfe;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav ul a:hover { color: white; }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* ── Page heading ── */
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .page-subtitle {
+      color: #6b7280;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    /* ── Job card ── */
+    .job-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: box-shadow 0.15s;
+    }
+    .job-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .job-title  { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .job-meta   { color: #6b7280; font-size: 14px; }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 12px;
+      margin-top: 10px;
+      margin-right: 6px;
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #6b7280;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover { color: #111; }
+
+    /* ── Detail card ── */
+    .detail-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 32px;
+    }
+    .detail-title   { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .detail-company { font-size: 17px; color: #444; margin-bottom: 18px; }
+    .detail-buttons { margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .section-label  {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin: 24px 0 8px;
+    }
+    .description { color: #374151; line-height: 1.8; white-space: pre-line; }
+    .apply-btn {
+      display: inline-block;
+      margin-top: 28px;
+      background: #1e40af;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .apply-btn:hover { background: #1d4ed8; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .search-wrap {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+.search-input:focus { border-color: #1e40af; }
+.filter-select {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+  cursor: pointer;
+}
+.search-btn {
+  padding: 10px 22px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.search-btn:hover { background: #1d4ed8; }
+.clear-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6b7280;
+  text-decoration: none;
+}
+.clear-link:hover { color: #111; }
+.results-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+.highlight { background: #fef08a; border-radius: 3px; padding: 0 2px; }
+
+/* Authentication Card */
+.auth-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 36px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.auth-sub {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+.field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+.field input:focus { border-color: #1e40af; }
+.field-help {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+.field-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 11px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.submit-btn:hover { background: #1d4ed8; }
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+.auth-footer a { color: #1e40af; text-decoration: none; }
+
+/* Authentication Card */
+.auth-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 36px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.auth-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.auth-sub   { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+.field      { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+.field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+.field input:focus { border-color: #1e40af; }
+.field-error { font-size: 12px; color: #dc2626; margin-top: 4px; }
+.submit-btn {
+  width: 100%;
+  padding: 11px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.submit-btn:hover { background: #1d4ed8; }
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+.auth-footer a { color: #1e40af; text-decoration: none; }
+
+.msg-error {
+    background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;
+}
+.msg-success {
+    background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+    <nav>
+    <a class="brand" href="{% url 'job-list' %}">&#128188; JobBoard</a>
+    <ul>
+        <li>
+          <a href="{% url 'job-list' %}">
+            All Jobs
+          </a>
+        </li>
+        {% if request.user.is_authenticated %}
+        <li>
+          <a href="{% url 'saved-jobs' %}" style="color:#bfdbfe;"> 
+            Saved Jobs
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'logout' %}" style="color:#bfdbfe;"> 
+            Logout ({{ request.user.username }})
+          </a>
+          {% if request.user.is_staff %}
+            <a href="/admin/" style="color:#bfdbfe;margin-left:12px;font-size:13px;">
+              Admin
+            </a>
+          {% endif %}
+        </li>
+        {% else %}
+        <li><a href="{% url 'login' %}">Sign In</a></li>
+        <li><a href="{% url 'register' %}"
+                style="background:#fff;color:#1e40af;padding:6px 14px;border-radius:6px;font-weight:600;">
+            Register
+        </a></li>
+        {% endif %}
+    </ul>
+    </nav>
+
+    <div class="page">
+
+      {% if messages %}
+        {% for message in messages %}
+          <div 
+            {% if 'error' in message.tags %}
+              class="msg-error"
+            {% else %}
+              class="msg-success"
+            {% endif %}
+          >
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+    </div>
+
+  <footer>
+    &copy; 2025 JobBoard &mdash; Job-board in Progress by Michael  
+  </footer>
+
+</body>
+</html>

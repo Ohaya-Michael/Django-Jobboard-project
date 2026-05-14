@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 620px;">
+
+  <a href="{% url 'job-detail' job.pk %}" class="text-muted small d-inline-block mb-4">
+    ← Back to job
+  </a>
+
+  <div class="card border-0 shadow-sm rounded-3 p-4">
+    <div class="mb-4">
+      <h4 class="fw-bold mb-0">Apply for {{ job.title }}</h4>
+      <p class="text-muted mb-0">{{ job.company }}</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-medium">Full Name</label>
+        {{ form.full_name }}
+        {% if form.full_name.errors %}
+          <div class="text-danger small mt-1">{{ form.full_name.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-medium">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-medium">Phone</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}
+          <div class="text-danger small mt-1">{{ form.phone.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-medium">CV <span class="text-muted small">(PDF, DOC, DOCX)</span></label>
+        {{ form.cv }}
+        {% if form.cv.errors %}
+          <div class="text-danger small mt-1">{{ form.cv.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-medium">Cover Letter</label>
+        {{ form.cover_letter }}
+        {% if form.cover_letter.errors %}
+          <div class="text-danger small mt-1">{{ form.cover_letter.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1 fw-bold">Submit Application</button>
+        <a href="{% url 'job-detail' job.pk %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

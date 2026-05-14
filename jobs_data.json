@@ -1,0 +1,62 @@
+[
+  {
+    "model": "jobs.job",
+    "fields": {
+      "title": "Full Stack Developer",
+      "company": "Digital Hub",
+      "location": "Remote",
+      "job_type": "full-time",
+      "description": "Building modern web apps.",
+      "salary": 90000,
+      "created_at": "2023-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "fields": {
+      "title": "Data Scientist",
+      "company": "Data Insights",
+      "location": "New York, NY",
+      "job_type": "full-time",
+      "description": "Analyzing complex datasets.",
+      "salary": 110000,
+      "created_at": "2023-10-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "fields": {
+      "title": "UX Designer",
+      "company": "Creative Studio",
+      "location": "San Francisco, CA",
+      "job_type": "contract",
+      "description": "Designing user-friendly interfaces.",
+      "salary": 70000,
+      "created_at": "2023-10-29T14:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "fields": {
+      "title": "Project Manager",
+      "company": "Tech Solutions",
+      "location": "Chicago, IL",
+      "job_type": "full-time",
+      "description": "Managing software projects.",
+      "salary": 85000,
+      "created_at": "2023-10-30T16:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "fields": {
+      "title": "DevOps Engineer",
+      "company": "Cloud Services",
+      "location": "Remote",
+      "job_type": "full-time",
+      "description": "Maintaining cloud infrastructure.",
+      "salary": 95000,
+      "created_at": "2023-10-31T18:00:00Z"
+    }
+  }
+]

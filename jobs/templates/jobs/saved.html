@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Saved Jobs{% endblock %}
+{% block content %}
+
+  <div class="page-title">Saved Jobs</div>
+  <div class="page-subtitle">{{ jobs|length }} job{{ jobs|length|pluralize }} saved</div>
+
+  {% for job in jobs %}
+    <a href="{% url 'job-detail' job.pk %}" class="job-card">
+      <div class="job-title">{{ job.title }}</div>
+      <div class="job-meta">{{ job.company }} &mdash; {{ job.location }}</div>
+      <span class="badge">{{ job.get_job_type_display }}</span>
+    </a>
+  {% empty %}
+    <p style="color:#6b7280;">
+      No saved jobs yet.
+      <a href="{% url 'job-list' %}">Browse jobs</a>
+    </p>
+  {% endfor %}
+
+{% endblock %}

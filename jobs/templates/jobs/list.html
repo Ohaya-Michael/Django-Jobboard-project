@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}All Jobs{% endblock %}
+
+{% block content %}
+
+  <div class="page-title">Find your next job</div>
+  <div class="page-subtitle">Browse {{ jobs|length }} position{{ jobs|length|pluralize }}</div>
+
+  <div class="search-wrap">
+    <form method="GET" action="{% url 'job-list' %}">
+      <div class="search-row">
+
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search by title, company or location..."
+          class="search-input"
+        >
+
+        <select name="job_type" class="filter-select">
+          <option value="">All types</option>
+          <option value="full-time"  {% if job_type == 'full-time'  %}selected{% endif %}>Full Time</option>
+          <option value="part-time"  {% if job_type == 'part-time'  %}selected{% endif %}>Part Time</option>
+          <option value="freelance"  {% if job_type == 'freelance'  %}selected{% endif %}>Freelance</option>
+        </select>
+
+        <button type="submit" class="search-btn">Search</button>
+      </div>
+
+      {% if query or job_type %}
+        <a href="{% url 'job-list' %}" class="clear-link">&#215; Clear filters</a>
+      {% endif %}
+    </form>
+  </div>
+
+  
+  {% if query or job_type %}
+    <div class="results-label">
+      Showing {{ jobs|length }} result{{ jobs|length|pluralize }}
+      {% if query %} for &ldquo;{{ query }}&rdquo;{% endif %}
+      {% if job_type %} &mdash; {{ job_type }}{% endif %}
+    </div>
+  {% endif %}
+
+  {% for job in jobs %}
+    <a href="{% url 'job-detail' job.pk %}" class="job-card">
+      <div class="job-title">{{ job.title }}</div>
+      <div class="job-meta">{{ job.company }} &mdash; {{ job.location }}</div>
+      <div>
+        <span class="badge">{{ job.get_job_type_display }}</span>
+        {% if job.salary %}
+          <span class="badge">${{ job.salary }}/yr</span>
+        {% endif %}
+      </div>
+    </a>
+  {% empty %}
+    {% if query or job_type %}
+      <p style="color:#6b7280;">
+        No jobs found for your search. 
+        <a href="{% url 'job-list' %}">Clear filters</a>
+      </p>
+    {% else %}
+      <p style="color:#6b7280;">No jobs available yet. Check back soon.</p>
+    {% endif %}
+  {% endfor %}
+
+{% endblock %}
+
